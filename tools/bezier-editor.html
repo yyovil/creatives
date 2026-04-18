@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Bezier Editor — Carousel Eases</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #1a1a1a;
+    color: #e8e8e8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    font-size: 13px;
+  }
+  body {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Left controls panel */
+  .controls {
+    padding: 16px;
+    overflow-y: auto;
+    border-right: 1px solid #2a2a2a;
+    background: #161616;
+  }
+  .controls h1 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .controls .subtitle {
+    margin: 0 0 16px;
+    color: #888;
+    font-size: 12px;
+  }
+
+  .ease-group {
+    margin-bottom: 16px;
+    padding: 12px;
+    background: #1f1f1f;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+  }
+  .ease-group .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .ease-group h3 {
+    margin: 0;
+    font-size: 12px;
+    color: #c0c0c0;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+  .ease-group .reset {
+    background: transparent;
+    color: #888;
+    border: 1px solid #333;
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-size: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .ease-group .reset:hover {
+    color: #fff;
+    border-color: #555;
+  }
+
+  .bezier-preview {
+    width: 100%;
+    height: 140px;
+    background: #0d0d0d;
+    border-radius: 4px;
+    margin-top: 8px;
+    display: block;
+  }
+
+  .gui-mount {
+    min-height: 0;
+  }
+  /* Override lil-gui width since it ships with autoPlace */
+  .gui-mount .lil-gui {
+    --width: 100%;
+    --background-color: transparent;
+    --widget-color: #2a2a2a;
+    --hover-color: #333;
+    --focus-color: #4a9eff;
+    --number-color: #4a9eff;
+    --string-color: #e8e8e8;
+    --font-size: 12px;
+  }
+  .gui-mount .lil-gui.root {
+    border: none;
+  }
+
+  .actions {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .copy-btn {
+    width: 100%;
+    padding: 10px 12px;
+    background: #4a9eff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .copy-btn:hover { background: #3a8eef; }
+  .copy-btn:active { background: #2a7edd; }
+  .copy-btn.copied { background: #28a745; }
+
+  textarea.output {
+    width: 100%;
+    min-height: 90px;
+    background: #0d0d0d;
+    color: #4a9eff;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    font-family: "SF Mono", Monaco, monospace;
+    font-size: 11px;
+    padding: 8px;
+    resize: vertical;
+  }
+
+  /* Right stage */
+  .stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+      linear-gradient(45deg, #1f1f1f 25%, transparent 25%),
+      linear-gradient(-45deg, #1f1f1f 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #1f1f1f 75%),
+      linear-gradient(-45deg, transparent 75%, #1f1f1f 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, 10px 0px;
+    background-color: #181818;
+  }
+  .stage-inner {
+    width: 1920px;
+    height: 1080px;
+    transform-origin: center center;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+    background: white;
+    position: relative;
+  }
+  .stage-toolbar {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    gap: 6px;
+    z-index: 100;
+  }
+  .stage-toolbar button {
+    background: rgba(20, 20, 20, 0.9);
+    color: #e8e8e8;
+    border: 1px solid #333;
+    border-radius: 3px;
+    padding: 6px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+  .stage-toolbar button:hover { background: rgba(40, 40, 40, 0.9); }
+  .stage-toolbar .scene-readout {
+    background: rgba(20, 20, 20, 0.9);
+    color: #4a9eff;
+    border: 1px solid #333;
+    border-radius: 3px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-family: "SF Mono", Monaco, monospace;
+    backdrop-filter: blur(8px);
+  }
+</style>
+</head>
+<body>
+  <div class="controls">
+    <h1>Bezier Editor</h1>
+    <p class="subtitle">Tune carousel eases live. Copy the result back into <code>compositions/image-carousel.html</code>.</p>
+
+    <div class="ease-group" data-group="A">
+      <div class="header">
+        <h3>Group A · scenes 1→7 (4s)</h3>
+        <button class="reset" data-reset="A">reset</button>
+      </div>
+      <div class="gui-mount" id="gui-A"></div>
+      <svg class="bezier-preview" id="preview-A" viewBox="-10 -15 120 130" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+
+    <div class="ease-group" data-group="B">
+      <div class="header">
+        <h3>Group B · scenes 7→11 (3s, 4 steps)</h3>
+        <button class="reset" data-reset="B">reset</button>
+      </div>
+      <div class="gui-mount" id="gui-B"></div>
+      <svg class="bezier-preview" id="preview-B" viewBox="-10 -15 120 130" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+
+    <div class="ease-group" data-group="C">
+      <div class="header">
+        <h3>Group C · scenes 11→26 (8s)</h3>
+        <button class="reset" data-reset="C">reset</button>
+      </div>
+      <div class="gui-mount" id="gui-C"></div>
+      <svg class="bezier-preview" id="preview-C" viewBox="-10 -15 120 130" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+
+    <div class="actions">
+      <button class="copy-btn" id="copy-btn">Copy CSS to clipboard</button>
+      <textarea class="output" id="output" readonly></textarea>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-toolbar">
+      <button id="toggle-play">⏸ Pause</button>
+      <button id="restart">⟲ Restart</button>
+      <span class="scene-readout" id="scene-readout">scene 1.00</span>
+    </div>
+    <div class="stage-inner" id="stage-inner"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/CustomEase.min.js"></script>
+  <script type="module">
+    import GUI from 'https://cdn.jsdelivr.net/npm/lil-gui@0.20/+esm';
+
+    gsap.registerPlugin(CustomEase);
+
+    // Default beziers — must match compositions/image-carousel.html
+    const DEFAULTS = {
+      A: { x1: 0.33, y1: 1.00, x2: 0.68, y2: 0.92 },
+      B: { x1: 0.18, y1: 0.06, x2: 0.78, y2: 0.30 },
+      C: { x1: 0.18, y1: 0.15, x2: 0.82, y2: 0.35 },
+    };
+
+    const eases = {
+      A: { ...DEFAULTS.A },
+      B: { ...DEFAULTS.B },
+      C: { ...DEFAULTS.C },
+    };
+
+    const pathFor = (e) =>
+      `M0,0 C${e.x1.toFixed(3)},${e.y1.toFixed(3)} ${e.x2.toFixed(3)},${e.y2.toFixed(3)} 1,1`;
+
+    // Scale stage to fit available space
+    function scaleStage() {
+      const stage = document.querySelector('.stage');
+      const inner = document.getElementById('stage-inner');
+      const padding = 40;
+      const sx = (stage.clientWidth - padding) / 1920;
+      const sy = (stage.clientHeight - padding) / 1080;
+      const s = Math.min(sx, sy);
+      inner.style.transform = `scale(${s})`;
+    }
+    window.addEventListener('resize', scaleStage);
+
+    // Bezier curve preview
+    function drawPreview(svg, e) {
+      const w = 100;
+      const h = 100;
+      // y is inverted (SVG origin top-left, bezier origin bottom-left)
+      const cx1 = e.x1 * w;
+      const cy1 = h - e.y1 * h;
+      const cx2 = e.x2 * w;
+      const cy2 = h - e.y2 * h;
+      svg.innerHTML = `
+        <rect x="0" y="0" width="${w}" height="${h}" fill="none" stroke="#2a2a2a" stroke-width="0.4" />
+        <line x1="0" y1="${h}" x2="${w}" y2="0" stroke="#2a2a2a" stroke-width="0.3" stroke-dasharray="1,2" />
+        <line x1="0" y1="${h}" x2="${cx1}" y2="${cy1}" stroke="#555" stroke-width="0.4" stroke-dasharray="1.5,1.5" />
+        <line x1="${w}" y1="0" x2="${cx2}" y2="${cy2}" stroke="#555" stroke-width="0.4" stroke-dasharray="1.5,1.5" />
+        <path d="M0,${h} C${cx1},${cy1} ${cx2},${cy2} ${w},0"
+              stroke="#4a9eff" stroke-width="1.4" fill="none" />
+        <circle cx="${cx1}" cy="${cy1}" r="2.2" fill="#ff6b6b" />
+        <circle cx="${cx2}" cy="${cy2}" r="2.2" fill="#ff6b6b" />
+        <circle cx="0" cy="${h}" r="1.8" fill="#888" />
+        <circle cx="${w}" cy="0" r="1.8" fill="#888" />
+      `;
+    }
+
+    function updateOutput() {
+      document.getElementById('output').value =
+        `CustomEase.create("carouselEaseA", "${pathFor(eases.A)}");\n` +
+        `CustomEase.create("carouselEaseB", "${pathFor(eases.B)}");\n` +
+        `CustomEase.create("carouselEaseC", "${pathFor(eases.C)}");`;
+    }
+
+    let timeline = null;
+    let inlineScript = '';
+
+    async function loadCarouselSource() {
+      const res = await fetch('../compositions/image-carousel.html');
+      if (!res.ok) throw new Error(`Failed to fetch carousel: ${res.status}`);
+      const text = await res.text();
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(text, 'text/html');
+      const tpl = doc.querySelector('template#image-carousel-template');
+      if (!tpl) throw new Error('Composition template not found');
+
+      const content = tpl.content.cloneNode(true);
+
+      // Pull out the inline script (the one without src)
+      let script = '';
+      content.querySelectorAll('script').forEach((s) => {
+        if (!s.src) script = s.textContent;
+        s.remove();
+      });
+
+      // Mount the carousel structure into the stage
+      const wrap = document.getElementById('stage-inner');
+      wrap.innerHTML = '';
+      wrap.appendChild(content);
+
+      inlineScript = script;
+    }
+
+    function rebuildTimeline() {
+      // Override CustomEase.create so the composition's script picks up our values
+      const overrides = {
+        carouselEaseA: pathFor(eases.A),
+        carouselEaseB: pathFor(eases.B),
+        carouselEaseC: pathFor(eases.C),
+      };
+      const originalCreate = CustomEase.create.bind(CustomEase);
+      CustomEase.create = (name, path) =>
+        overrides[name] !== undefined
+          ? originalCreate(name, overrides[name])
+          : originalCreate(name, path);
+
+      // Kill the existing timeline before re-running the script
+      if (timeline) {
+        timeline.kill();
+        timeline = null;
+      }
+
+      // Clear any stale entry to avoid leaks
+      if (window.__timelines) delete window.__timelines['image-carousel'];
+
+      // Run the composition's script with our ease overrides in place
+      try {
+        new Function(inlineScript)();
+      } finally {
+        CustomEase.create = originalCreate;
+      }
+
+      timeline = window.__timelines['image-carousel'];
+      if (!timeline) {
+        console.error('Timeline not registered after script run');
+        return;
+      }
+
+      timeline.repeat(-1).repeatDelay(0.5).play(0);
+    }
+
+    function refresh() {
+      drawPreview(document.getElementById('preview-A'), eases.A);
+      drawPreview(document.getElementById('preview-B'), eases.B);
+      drawPreview(document.getElementById('preview-C'), eases.C);
+      updateOutput();
+      rebuildTimeline();
+    }
+
+    // Build lil-gui for one ease group
+    const guiInstances = {};
+    function makeGUI(key, container) {
+      const gui = new GUI({ container, autoPlace: false });
+      gui.title('control points');
+      gui.add(eases[key], 'x1', 0, 1, 0.01).onChange(refresh);
+      gui.add(eases[key], 'y1', -0.5, 1.5, 0.01).onChange(refresh);
+      gui.add(eases[key], 'x2', 0, 1, 0.01).onChange(refresh);
+      gui.add(eases[key], 'y2', -0.5, 1.5, 0.01).onChange(refresh);
+      guiInstances[key] = gui;
+    }
+
+    function refreshGuiDisplay(key) {
+      guiInstances[key].controllersRecursive().forEach((c) => c.updateDisplay());
+    }
+
+    // Reset buttons
+    document.querySelectorAll('[data-reset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.reset;
+        Object.assign(eases[key], DEFAULTS[key]);
+        refreshGuiDisplay(key);
+        refresh();
+      });
+    });
+
+    // Copy button
+    const copyBtn = document.getElementById('copy-btn');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('output').value);
+        copyBtn.textContent = '✓ Copied!';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy CSS to clipboard';
+          copyBtn.classList.remove('copied');
+        }, 1200);
+      } catch (err) {
+        copyBtn.textContent = 'Copy failed — select & copy manually';
+      }
+    });
+
+    // Play / pause / restart
+    const togglePlay = document.getElementById('toggle-play');
+    togglePlay.addEventListener('click', () => {
+      if (!timeline) return;
+      if (timeline.paused()) {
+        timeline.play();
+        togglePlay.textContent = '⏸ Pause';
+      } else {
+        timeline.pause();
+        togglePlay.textContent = '▶ Play';
+      }
+    });
+    document.getElementById('restart').addEventListener('click', () => {
+      if (timeline) timeline.restart();
+    });
+
+    // Live scene readout
+    const sceneReadout = document.getElementById('scene-readout');
+    gsap.ticker.add(() => {
+      if (!timeline) return;
+      const stripEl = document.querySelector('[data-composition-id="image-carousel"] .carousel-strip');
+      if (!stripEl) return;
+      const x = gsap.getProperty(stripEl, 'x');
+      const sceneNum = (768 - x) / 384 + 1;
+      sceneReadout.textContent = `scene ${sceneNum.toFixed(2)}`;
+    });
+
+    // Init
+    makeGUI('A', document.getElementById('gui-A'));
+    makeGUI('B', document.getElementById('gui-B'));
+    makeGUI('C', document.getElementById('gui-C'));
+
+    scaleStage();
+    await loadCarouselSource();
+    refresh();
+  </script>
+</body>
+</html>

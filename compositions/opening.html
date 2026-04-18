@@ -1,0 +1,72 @@
+<template id="opening-template">
+  <div
+    data-composition-id="opening"
+    data-start="0"
+    data-duration="5"
+    data-width="1920"
+    data-height="1080"
+  >
+    <div class="scene-content">
+      <div class="headline">
+        <span class="word">Forgecode</span>
+        <span class="word">is</span>
+        <span class="word">coming</span>
+        <span class="word">to</span>
+        <span class="word">AOAgents</span>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="opening"] {
+        width: 100%;
+        height: 100%;
+        background: #000000;
+        overflow: hidden;
+      }
+
+      [data-composition-id="opening"] .scene-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        padding: 120px 160px;
+        box-sizing: border-box;
+      }
+
+      [data-composition-id="opening"] .headline {
+        font-family: "Kanit", sans-serif;
+        font-weight: 200;
+        font-style: normal;
+        font-size: 64px;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        text-align: center;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 28px;
+      }
+
+      [data-composition-id="opening"] .word {
+        display: inline-block;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      tl.from('[data-composition-id="opening"] .word', {
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.45,
+        ease: "power2.out",
+      }, 0.3);
+
+      window.__timelines["opening"] = tl;
+    </script>
+  </div>
+</template>

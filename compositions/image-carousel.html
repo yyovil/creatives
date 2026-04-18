@@ -1,0 +1,438 @@
+<template id="image-carousel-template">
+  <div
+    data-composition-id="image-carousel"
+    data-start="0"
+    data-duration="7.5"
+    data-width="1920"
+    data-height="1080"
+  >
+    <div class="dimmed-strip">
+      <div class="dimmed-segment seg-1"></div>
+      <div class="dimmed-segment seg-2"></div>
+      <div class="dimmed-segment seg-3"></div>
+      <div class="dimmed-segment seg-4"></div>
+      <div class="dimmed-segment seg-5"></div>
+      <div class="dimmed-segment seg-6"></div>
+      <div class="dimmed-segment seg-7"></div>
+      <div class="dimmed-segment seg-8"></div>
+      <div class="dimmed-segment seg-9"></div>
+      <div class="dimmed-segment seg-10"></div>
+      <div class="dimmed-segment seg-11"></div>
+      <div class="dimmed-segment seg-12"></div>
+      <div class="dimmed-segment seg-13"></div>
+      <div class="dimmed-segment seg-14"></div>
+      <div class="dimmed-segment seg-15"></div>
+      <div class="dimmed-segment seg-16"></div>
+      <div class="dimmed-segment seg-17"></div>
+      <div class="dimmed-segment seg-18"></div>
+      <div class="dimmed-segment seg-19"></div>
+      <div class="dimmed-segment seg-20"></div>
+      <div class="dimmed-segment seg-21"></div>
+      <div class="dimmed-segment seg-22"></div>
+      <div class="dimmed-segment seg-23"></div>
+    </div>
+
+    <div class="carousel-viewport">
+      <div class="carousel-strip">
+        <div class="carousel-card"><img class="carousel-img" src="../assets/sunset-scene1.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/snowy-scene2.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/books-scene3.jpeg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/starbirth-scene4.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/marbel-statue-scene5.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/scripture-scene6.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/cathedral-scene7.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/madam-curie-scene8.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/modern-city-scene9.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/snorkel-scene10.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/villa-scene11.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/girls-scene12.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/black-horse-scene13.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/monument-scene14.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/money-scene15.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/drugs-scene16.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/laughing-girl-scene17.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/laughing-girl2-scene18.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/gulfstream-scene19.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/stadium-scene20.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/cockpit-scene21.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/grasshoper-scene22.jpg" alt="" crossorigin="anonymous" /></div>
+        <div class="carousel-card"><img class="carousel-img" src="../assets/sf-scene23.jpg" alt="" crossorigin="anonymous" /></div>
+      </div>
+    </div>
+
+    <div class="progressive-blur-overlay pb-left-side">
+      <div class="pb-layer pb-l-1"></div>
+      <div class="pb-layer pb-l-2"></div>
+      <div class="pb-layer pb-l-3"></div>
+      <div class="pb-layer pb-l-4"></div>
+      <div class="pb-layer pb-l-5"></div>
+      <div class="pb-layer pb-l-6"></div>
+      <div class="pb-layer pb-l-7"></div>
+      <div class="pb-layer pb-l-8"></div>
+    </div>
+
+    <div class="progressive-blur-overlay pb-right-side">
+      <div class="pb-layer pb-r-1"></div>
+      <div class="pb-layer pb-r-2"></div>
+      <div class="pb-layer pb-r-3"></div>
+      <div class="pb-layer pb-r-4"></div>
+      <div class="pb-layer pb-r-5"></div>
+      <div class="pb-layer pb-r-6"></div>
+      <div class="pb-layer pb-r-7"></div>
+      <div class="pb-layer pb-r-8"></div>
+    </div>
+
+    <div class="focus-frame"></div>
+
+    <style>
+      [data-composition-id="image-carousel"] {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        background: #000000;
+        overflow: hidden;
+      }
+
+      [data-composition-id="image-carousel"] .dimmed-strip {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 44160px;
+        height: 100%;
+        display: flex;
+        will-change: transform;
+      }
+      [data-composition-id="image-carousel"] .dimmed-segment {
+        width: 1920px;
+        height: 100%;
+        flex-shrink: 0;
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.4) contrast(0.9) saturate(0.8);
+        clip-path: inset(50% 0% 50% 0%);
+        will-change: clip-path;
+      }
+      [data-composition-id="image-carousel"] .seg-1  { background-image: url("../assets/sunset-scene1.jpg"); }
+      [data-composition-id="image-carousel"] .seg-2  { background-image: url("../assets/snowy-scene2.jpg"); }
+      [data-composition-id="image-carousel"] .seg-3  { background-image: url("../assets/books-scene3.jpeg"); }
+      [data-composition-id="image-carousel"] .seg-4  { background-image: url("../assets/starbirth-scene4.jpg"); }
+      [data-composition-id="image-carousel"] .seg-5  { background-image: url("../assets/marbel-statue-scene5.jpg"); }
+      [data-composition-id="image-carousel"] .seg-6  { background-image: url("../assets/scripture-scene6.jpg"); }
+      [data-composition-id="image-carousel"] .seg-7  { background-image: url("../assets/cathedral-scene7.jpg"); }
+      [data-composition-id="image-carousel"] .seg-8  { background-image: url("../assets/madam-curie-scene8.jpg"); }
+      [data-composition-id="image-carousel"] .seg-9  { background-image: url("../assets/modern-city-scene9.jpg"); }
+      [data-composition-id="image-carousel"] .seg-10 { background-image: url("../assets/snorkel-scene10.jpg"); }
+      [data-composition-id="image-carousel"] .seg-11 { background-image: url("../assets/villa-scene11.jpg"); }
+      [data-composition-id="image-carousel"] .seg-12 { background-image: url("../assets/girls-scene12.jpg"); }
+      [data-composition-id="image-carousel"] .seg-13 { background-image: url("../assets/black-horse-scene13.jpg"); }
+      [data-composition-id="image-carousel"] .seg-14 { background-image: url("../assets/monument-scene14.jpg"); }
+      [data-composition-id="image-carousel"] .seg-15 { background-image: url("../assets/money-scene15.jpg"); }
+      [data-composition-id="image-carousel"] .seg-16 { background-image: url("../assets/drugs-scene16.jpg"); }
+      [data-composition-id="image-carousel"] .seg-17 { background-image: url("../assets/laughing-girl-scene17.jpg"); }
+      [data-composition-id="image-carousel"] .seg-18 { background-image: url("../assets/laughing-girl2-scene18.jpg"); }
+      [data-composition-id="image-carousel"] .seg-19 { background-image: url("../assets/gulfstream-scene19.jpg"); }
+      [data-composition-id="image-carousel"] .seg-20 { background-image: url("../assets/stadium-scene20.jpg"); }
+      [data-composition-id="image-carousel"] .seg-21 { background-image: url("../assets/cockpit-scene21.jpg"); }
+      [data-composition-id="image-carousel"] .seg-22 { background-image: url("../assets/grasshoper-scene22.jpg"); }
+      [data-composition-id="image-carousel"] .seg-23 { background-image: url("../assets/sf-scene23.jpg"); }
+
+      [data-composition-id="image-carousel"] .carousel-viewport {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 216px;
+        transform: translateY(-50%);
+        overflow: hidden;
+      }
+
+      [data-composition-id="image-carousel"] .carousel-strip {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        display: flex;
+        transform: translate3d(768px, 0, 0);
+        will-change: transform;
+      }
+
+      [data-composition-id="image-carousel"] .carousel-card {
+        height: 100%;
+        width: 384px;
+        flex-shrink: 0;
+        background: #000000;
+        overflow: hidden;
+        position: relative;
+      }
+
+      [data-composition-id="image-carousel"] .carousel-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        clip-path: inset(50% 0% 50% 0%);
+        will-change: clip-path;
+      }
+
+      [data-composition-id="image-carousel"] .progressive-blur-overlay {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 216px;
+        transform: translateY(-50%);
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0;
+        will-change: opacity;
+      }
+
+      [data-composition-id="image-carousel"] .pb-layer {
+        position: absolute;
+        inset: 0;
+      }
+
+      /* LEFT-side fade — heavy blur intensifies toward the LEFT edge.
+         Active during scene 8, where the white background sits to the left of the carousel.
+         Each layer is a "ribbon" of visibility shifted progressively toward the destination edge.
+         Mask direction "to left" means stop percentages are measured from the RIGHT edge. */
+      [data-composition-id="image-carousel"] .pb-l-1 {
+        backdrop-filter: blur(1px);
+        -webkit-backdrop-filter: blur(1px);
+        mask-image: linear-gradient(to left, transparent 12.5%, black 25%, black 37.5%, transparent 50%);
+        -webkit-mask-image: linear-gradient(to left, transparent 12.5%, black 25%, black 37.5%, transparent 50%);
+      }
+      [data-composition-id="image-carousel"] .pb-l-2 {
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        mask-image: linear-gradient(to left, transparent 25%, black 37.5%, black 50%, transparent 62.5%);
+        -webkit-mask-image: linear-gradient(to left, transparent 25%, black 37.5%, black 50%, transparent 62.5%);
+      }
+      [data-composition-id="image-carousel"] .pb-l-3 {
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        mask-image: linear-gradient(to left, transparent 37.5%, black 50%, black 62.5%, transparent 75%);
+        -webkit-mask-image: linear-gradient(to left, transparent 37.5%, black 50%, black 62.5%, transparent 75%);
+      }
+      [data-composition-id="image-carousel"] .pb-l-4 {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        mask-image: linear-gradient(to left, transparent 50%, black 62.5%, black 75%, transparent 87.5%);
+        -webkit-mask-image: linear-gradient(to left, transparent 50%, black 62.5%, black 75%, transparent 87.5%);
+      }
+      [data-composition-id="image-carousel"] .pb-l-5 {
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        mask-image: linear-gradient(to left, transparent 62.5%, black 75%, black 87.5%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to left, transparent 62.5%, black 75%, black 87.5%, transparent 100%);
+      }
+      [data-composition-id="image-carousel"] .pb-l-6 {
+        backdrop-filter: blur(32px);
+        -webkit-backdrop-filter: blur(32px);
+        mask-image: linear-gradient(to left, transparent 75%, black 87.5%, black 100%);
+        -webkit-mask-image: linear-gradient(to left, transparent 75%, black 87.5%, black 100%);
+      }
+      [data-composition-id="image-carousel"] .pb-l-7 {
+        backdrop-filter: blur(64px);
+        -webkit-backdrop-filter: blur(64px);
+        mask-image: linear-gradient(to left, transparent 87.5%, black 100%);
+        -webkit-mask-image: linear-gradient(to left, transparent 87.5%, black 100%);
+      }
+      [data-composition-id="image-carousel"] .pb-l-8 {
+        backdrop-filter: blur(128px);
+        -webkit-backdrop-filter: blur(128px);
+        mask-image: linear-gradient(to left, transparent 93.75%, black 100%);
+        -webkit-mask-image: linear-gradient(to left, transparent 93.75%, black 100%);
+      }
+
+      /* RIGHT-side fade — mirror of left, intensifies toward the RIGHT edge.
+         Active during scene 11, where the white background sits to the right of the carousel. */
+      [data-composition-id="image-carousel"] .pb-r-1 {
+        backdrop-filter: blur(1px);
+        -webkit-backdrop-filter: blur(1px);
+        mask-image: linear-gradient(to right, transparent 12.5%, black 25%, black 37.5%, transparent 50%);
+        -webkit-mask-image: linear-gradient(to right, transparent 12.5%, black 25%, black 37.5%, transparent 50%);
+      }
+      [data-composition-id="image-carousel"] .pb-r-2 {
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        mask-image: linear-gradient(to right, transparent 25%, black 37.5%, black 50%, transparent 62.5%);
+        -webkit-mask-image: linear-gradient(to right, transparent 25%, black 37.5%, black 50%, transparent 62.5%);
+      }
+      [data-composition-id="image-carousel"] .pb-r-3 {
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        mask-image: linear-gradient(to right, transparent 37.5%, black 50%, black 62.5%, transparent 75%);
+        -webkit-mask-image: linear-gradient(to right, transparent 37.5%, black 50%, black 62.5%, transparent 75%);
+      }
+      [data-composition-id="image-carousel"] .pb-r-4 {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        mask-image: linear-gradient(to right, transparent 50%, black 62.5%, black 75%, transparent 87.5%);
+        -webkit-mask-image: linear-gradient(to right, transparent 50%, black 62.5%, black 75%, transparent 87.5%);
+      }
+      [data-composition-id="image-carousel"] .pb-r-5 {
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        mask-image: linear-gradient(to right, transparent 62.5%, black 75%, black 87.5%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 62.5%, black 75%, black 87.5%, transparent 100%);
+      }
+      [data-composition-id="image-carousel"] .pb-r-6 {
+        backdrop-filter: blur(32px);
+        -webkit-backdrop-filter: blur(32px);
+        mask-image: linear-gradient(to right, transparent 75%, black 87.5%, black 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 75%, black 87.5%, black 100%);
+      }
+      [data-composition-id="image-carousel"] .pb-r-7 {
+        backdrop-filter: blur(64px);
+        -webkit-backdrop-filter: blur(64px);
+        mask-image: linear-gradient(to right, transparent 87.5%, black 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 87.5%, black 100%);
+      }
+      [data-composition-id="image-carousel"] .pb-r-8 {
+        backdrop-filter: blur(128px);
+        -webkit-backdrop-filter: blur(128px);
+        mask-image: linear-gradient(to right, transparent 93.75%, black 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 93.75%, black 100%);
+      }
+
+      [data-composition-id="image-carousel"] .focus-frame {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 384px;
+        height: 216px;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 0 3px #ffffff;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 2;
+        will-change: opacity;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/CustomEase.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      gsap.registerPlugin(CustomEase);
+
+      CustomEase.create("carouselEaseA", "M0,0 C0.240,1.250 1.000,0.920 1,1");
+      CustomEase.create("carouselEaseB", "M0,0 C0.240,0.680 0.740,0.700 1,1");
+      CustomEase.create("carouselEaseC", "M0,0 C0.040,1.440 0.640,1.000 1,1");
+
+      const tl = gsap.timeline({ paused: true });
+
+      const IMAGE_WIDTH = 384;
+      const FRAME_WIDTH = 1920;
+      const INITIAL_X = FRAME_WIDTH / 2 - IMAGE_WIDTH / 2;
+      const xAt = (sceneIndex) => INITIAL_X - sceneIndex * IMAGE_WIDTH;
+
+      const STRIP = '[data-composition-id="image-carousel"] .carousel-strip';
+      const BG_STRIP = '[data-composition-id="image-carousel"] .dimmed-strip';
+      const BG_SEGMENT = '[data-composition-id="image-carousel"] .dimmed-segment';
+      const FOCUS_FRAME = '[data-composition-id="image-carousel"] .focus-frame';
+      const PB_LEFT = '[data-composition-id="image-carousel"] .pb-left-side';
+      const PB_RIGHT = '[data-composition-id="image-carousel"] .pb-right-side';
+      const BG_SEGMENT_WIDTH = 1920;
+
+      const bgXForScene = (sceneNum) => -(sceneNum - 1) * BG_SEGMENT_WIDTH;
+
+      // pb-left fades the dimmed backdrop into the left edge (toward the opening
+      // composition that came before). Active around scene 5.
+      // pb-right does the same on the right edge (toward the ending composition
+      // that follows). Active around scene 23.
+      const pbLeftOpacityForScene = (sceneNum) => {
+        if (sceneNum >= 4 && sceneNum <= 6) {
+          return Math.max(0, 1 - Math.abs(sceneNum - 5));
+        }
+        return 0;
+      };
+      const pbRightOpacityForScene = (sceneNum) => {
+        if (sceneNum >= 22) {
+          return Math.min(1, sceneNum - 21);
+        }
+        return 0;
+      };
+
+      tl.set(STRIP, { x: INITIAL_X }, 0);
+      tl.set(BG_STRIP, { x: bgXForScene(1) }, 0);
+      tl.set(FOCUS_FRAME, { opacity: 0 }, 0);
+      tl.set(PB_LEFT, { opacity: 0 }, 0);
+      tl.set(PB_RIGHT, { opacity: 0 }, 0);
+
+      tl.fromTo('[data-composition-id="image-carousel"] .carousel-img',
+        { clipPath: "inset(50% 0% 50% 0%)" },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: 0.9,
+          ease: "expo.out",
+          stagger: { each: 0.04, from: "end" },
+        },
+        0);
+
+      const GROUP_A_DURATION = 2.5;
+      const GROUP_B_DURATION = 3;
+      const GROUP_C_DURATION = 2;
+
+      const groupAStart = 0;
+      const groupBStart = groupAStart + GROUP_A_DURATION;
+      const groupCStart = groupBStart + GROUP_B_DURATION;
+
+      // Background segments reveal with the SAME staggering as the foreground
+      // images (same direction, duration, ease, per-step delay), just offset
+      // later in time so the bg appears to emerge from behind the images.
+      tl.fromTo(BG_SEGMENT,
+        { clipPath: "inset(50% 0% 50% 0%)" },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: 0.9,
+          ease: "expo.out",
+          stagger: { each: 0.04, from: "end" },
+        },
+        1.0);
+
+      tl.to(FOCUS_FRAME, { opacity: 1, duration: 0.3, ease: "power2.out" }, groupBStart);
+      tl.to(FOCUS_FRAME, { opacity: 0, duration: 0.3, ease: "power2.in" }, groupBStart + GROUP_B_DURATION - 0.3);
+
+      const sceneNumFromStripX = () => {
+        const stripX = gsap.getProperty(STRIP, "x");
+        return (INITIAL_X - stripX) / IMAGE_WIDTH + 1;
+      };
+
+      const syncOverlaysToStrip = () => {
+        const sceneNum = sceneNumFromStripX();
+        gsap.set(BG_STRIP, { x: bgXForScene(sceneNum) });
+        gsap.set(PB_LEFT, { opacity: pbLeftOpacityForScene(sceneNum) });
+        gsap.set(PB_RIGHT, { opacity: pbRightOpacityForScene(sceneNum) });
+      };
+
+      tl.to(STRIP, {
+        x: xAt(6),
+        duration: GROUP_A_DURATION,
+        ease: "carouselEaseB",
+        onUpdate: syncOverlaysToStrip,
+      }, groupAStart);
+
+      const GROUP_B_SCENE_DURATION = GROUP_B_DURATION / 4;
+      for (let i = 0; i < 4; i++) {
+        tl.to(STRIP, {
+          x: xAt(7 + i),
+          duration: GROUP_B_SCENE_DURATION,
+          ease: "carouselEaseB",
+          onUpdate: syncOverlaysToStrip,
+        }, groupBStart + i * GROUP_B_SCENE_DURATION);
+      }
+
+      tl.to(STRIP, {
+        x: xAt(26),
+        duration: GROUP_C_DURATION,
+        ease: "carouselEaseC",
+        onUpdate: syncOverlaysToStrip,
+      }, groupCStart);
+
+      window.__timelines["image-carousel"] = tl;
+    </script>
+  </div>
+</template>
